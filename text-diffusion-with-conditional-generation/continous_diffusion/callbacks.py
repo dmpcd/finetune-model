@@ -37,14 +37,15 @@ class PlottingData(Callback):
 
 
 class WriteText(Callback):
-    def __init__(self,frequency,model:Diffusion):
+    def __init__(self, frequency, model:Diffusion, output_dir="checkpoints_lr1e-4_fineweb"):
         super().__init__()
         self.model=model
         self.frequency=frequency
+        self.output_dir=output_dir
 
     def batch_start(self, state: State, logger: Logger):
         if state.timestamp.batch%self.frequency==0 and state.timestamp.batch!=0:
-            self.model.generate_text(5,512,file=f'checkpoints_lr1e-4_fineweb/{(self.model.n_parameters/1e6):.2f}M_ep{state.timestamp.epoch}_ba{state.timestamp.batch}.txt')
+            self.model.generate_text(5,512,file=f'{self.output_dir}/{(self.model.n_parameters/1e6):.2f}M_ep{state.timestamp.epoch}_ba{state.timestamp.batch}.txt')
 
             
 

@@ -9,7 +9,7 @@ if tokenizer.pad_token is None:
     tokenizer.add_special_tokens({'pad_token': '[PAD]'})
 
 # Use the correct anti-overfitting model config:
-embed_dim, hidden_dim, qkv_dim, num_heads, cond_dim, n_blocks = 512, 2048, 512, 8, 128, 10
+embed_dim, hidden_dim, qkv_dim, num_heads, cond_dim, n_blocks = 256, 2048, 2048, 16, 128, 24
 model = DiffusionModel(
     embed_dim, hidden_dim, qkv_dim, num_heads, cond_dim, n_blocks, 
     tokenizer, p_self_cond=0.3

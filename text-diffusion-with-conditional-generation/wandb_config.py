@@ -18,7 +18,7 @@ LOG_FREQUENCIES = {
     "wandb_log_frequency": 50,        # Log metrics every 50 batches (more frequent)
     "plot_frequency": 500,            # Generate plots every 500 batches  
     "scheduler_update_frequency": 500, # Update noise schedule every 500 batches (further reduced for smoothness)
-    "text_generation_frequency": 5000, # Generate sample text every 3000 batches (more frequent)
+    "text_generation_frequency": 1000, # Generate sample text every 1000 batches (more frequent)
     "gradient_monitoring": 100,       # Monitor gradients every 100 batches
     "memory_monitoring": 200,         # Monitor memory usage every 200 batches
     "curriculum_update": 100,         # Update curriculum difficulty every 100 batches
